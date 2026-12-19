@@ -68,3 +68,10 @@ curl -sS -X POST https://api.everyinfra.com/api/v1/social   -H "Authorization: B
 See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
 
 <!-- mcp-name: io.github.open-data-benchmarks/xiaohongshu-rednote-mcp-cli -->
+
+<!-- g1-wave8-mcp-guides -->
+## Agent Framework & Remote MCP Guides
+
+- [PydanticAI + EveryInfra MCP Guide](https://everyinfra.com/en/blog/pydanticai-everyinfra-mcp-guide?ref=d2-xhs-w8-b1)
+- [GPT Live 1.2 Voice & Video Agent Social Data Guide](https://everyinfra.com/en/blog/gpt-live-1-2-voice-video-agent-social-data?ref=d2-xhs-w8-b1)
+- [Gemini Helium Remote MCP & Parallel Data Tools](https://everyinfra.com/en/blog/gemini-helium-remote-mcp-parallel-data-tools?ref=d2-xhs-w8-b1)
