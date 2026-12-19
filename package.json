@@ -1,0 +1,45 @@
+{
+  "name": "xiaohongshu-rednote-mcp-cli",
+  "version": "0.1.0",
+  "description": "Neutral CLI & MCP server for Xiaohongshu (RedNote) note search, comment batch export, Pugongying creator filtering, and brand sentiment auditing.",
+  "type": "module",
+  "bin": {
+    "xiaohongshu-rednote-mcp-cli": "./bin/cli.js",
+    "xhs-mcp": "./bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "SKILL.md",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "SECURITY.md",
+    "glama.json"
+  ],
+  "scripts": {
+    "test": "node --test tests/node.test.mjs"
+  },
+  "keywords": [
+    "xiaohongshu",
+    "rednote",
+    "xhs",
+    "xiaohongshu-api",
+    "xiaohongshu-mcp",
+    "rednote-scraper",
+    "pgy",
+    "pugongying",
+    "brand-sentiment",
+    "mcp-server"
+  ],
+  "author": "Open Data Benchmarks Contributors",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli.git"
+  },
+  "homepage": "https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

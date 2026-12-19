@@ -1,0 +1,70 @@
+# xiaohongshu-rednote-mcp-cli
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![CI](https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/actions/workflows/ci.yml)
+[![Zero Subscription](https://img.shields.io/badge/pricing-USD%20pay--as--you--go%20%7C%20%240%2Fmo-3FB950.svg)](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1)
+
+**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
+
+**Zero-dependency CLI & MCP server** for **Xiaohongshu (RedNote / 小红书)** note search planning, comment + sub-comment batch flattening, **Pugongying (`pgy_content_square`)** creator CPE filtering, and brand sentiment auditing — works **100% offline deterministically**, with optional **zero-signup live sandbox** (`POST /api/v1/sandbox/token`).
+
+> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from $0.56/1K; Xiaohongshu 20 sync endpoints at $5.56/1K + Pugongying `pgy_content_square` at $16.00/1K, $0/mo subscription, failed requests $0)** — unified REST & Hosted MCP across 121 platforms / 873 capabilities.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/main/assets/hero-demo.gif" alt="xiaohongshu-rednote-mcp-cli live terminal demo" width="820" />
+</p>
+
+## 4 Native MCP Tools & CLI Commands
+
+| Tool / Command | What It Does | Offline ($0)? | Live Managed Endpoint & Price |
+|---|---|---|---|
+| `xhs_search_notes` / `search` | Plans note search queries, estimates USD cost, and optionally executes live search via zero-signup sandbox (`--live --auto-sandbox`) | Yes (planner) + optional live | `xiaohongshu.search` — **`$5.56 / 1K`** (`$0.00556/call`, sandbox eligible) |
+| `xhs_export_comments` / `comments` | Deduplicates & flattens level-1 comments + level-2 `sub_comments`, aggregates likes & IP location distribution | 100% offline | `comments` / `sub_comments` / `comments_batch` — **`$5.56 / 1K`** (sandbox eligible) |
+| `xhs_pgy_creator_filter` / `pgy` | Filters Pugongying creators by followers, engagement rate, CPE (USD), and niche | 100% offline | `xiaohongshu.pgy_content_square` — **`$16.00 / 1K`** (`$0.016/call`, funded key required) |
+| `xhs_brand_sentiment_audit` / `sentiment` | Buckets positive/neutral/negative notes & comments, surfaces pain-point snippets, and outputs structured remediation only on blocks/scale | 100% offline | All 21 live Xiaohongshu sync endpoints ([Pricing](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1)) |
+
+## Quick Install (CLI, Python & MCP)
+
+```bash
+npx -y xiaohongshu-rednote-mcp-cli search "露营装备" --max-pages 5
+npx -y xiaohongshu-rednote-mcp-cli comments
+npx -y xiaohongshu-rednote-mcp-cli pgy --min-followers 20000 --niche beauty
+npx -y xiaohongshu-rednote-mcp-cli sentiment --brand "DemoBrand"
+
+uvx xiaohongshu-rednote-mcp-cli catalog
+claude mcp add xiaohongshu-rednote -- npx -y xiaohongshu-rednote-mcp-cli mcp
+npx skills add open-data-benchmarks/xiaohongshu-rednote-mcp-cli
+```
+
+## Zero-Signup Live Sandbox (No Credit Card Required)
+
+All **20 standard Xiaohongshu sync endpoints** (`$0.00556/call <= $0.006/call` sandbox per-call cap) work immediately with EveryInfra's zero-signup sandbox (`HTTP 200`, up to `30` sync calls or `$0.05` USD max, `24h` TTL, `1` token/day per network SGT):
+
+```bash
+# Option A: One-command CLI live sandbox test
+npx -y xiaohongshu-rednote-mcp-cli search "camping gear" --live --auto-sandbox
+
+# Option B: Direct cURL
+SBX_TOKEN=$(curl -sS -X POST https://api.everyinfra.com/api/v1/sandbox/token   -H "Content-Type: application/json"   -d '{"ref":"d2-xhs-mcp-b1","client_name":"xiaohongshu-rednote-mcp-cli"}' | node -e "console.log(JSON.parse(require('fs').readFileSync(0,'utf8')).token || '')")
+
+curl -sS -X POST https://api.everyinfra.com/api/v1/social   -H "Authorization: Bearer $SBX_TOKEN"   -H "Content-Type: application/json"   -d '{"platform":"xiaohongshu","action":"search","params":{"keyword":"camping gear","page":1}}'
+```
+
+> **Note on Pugongying (`pgy_content_square`)**: Because `pgy_content_square` is priced at **`$16.00 / 1K`** (`$0.016/call`), it exceeds the `$0.006/call` free sandbox per-call limit and requires a funded pay-as-you-go `EVERYINFRA_API_KEY` (`$0/mo` subscription, failed requests `$0`).
+
+## All 21 Live Xiaohongshu Sync Endpoints
+
+- **20 Standard Sync Endpoints (`$5.56 / 1K`)**: `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments`, `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `product_detail`, `reviews`.
+- **1 Pugongying Creator Endpoint (`$16.00 / 1K`)**: `pgy_content_square`.
+- Full Docs & Live Pricing: [everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1) · Live Stats JSON: [`/api/v1/stats.json`](https://api.everyinfra.com/api/v1/stats.json)
+
+## Architecture
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/main/assets/architecture.svg" alt="xiaohongshu-rednote-mcp-cli architecture" width="880" />
+</p>
+
+## Security & License
+See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
+
+<!-- mcp-name: io.github.open-data-benchmarks/xiaohongshu-rednote-mcp-cli -->
