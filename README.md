@@ -4,7 +4,7 @@
 [![CI](https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/actions/workflows/ci.yml)
 [![Zero Subscription](https://img.shields.io/badge/pricing-USD%20pay--as--you--go%20%7C%20%240%2Fmo-3FB950.svg)](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1)
 
-**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md)
+**English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [HTTP 461 Guide](./HTTP_461_GUIDE.md) · [USD Billing](./BILLING.md)
 
 **Zero-dependency CLI & MCP server** for **Xiaohongshu (RedNote / 小红书)** note search planning, comment + sub-comment batch flattening, **Pugongying (`pgy_content_square`)** creator CPE filtering, and brand sentiment auditing — works **100% offline deterministically**, with optional **zero-signup live sandbox** (`POST /api/v1/sandbox/token`).
 

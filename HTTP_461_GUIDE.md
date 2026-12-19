@@ -1,0 +1,13 @@
+# Fixing Xiaohongshu (RedNote) HTTP `461`, `-101` Login Wall & Expired `xsec_token`
+
+> **Quick Answer**: Xiaohongshu returns HTTP `461` / code `-101` when `xsec_token` expires, `x-s`/`x-t` signatures drift, or datacenter IPs hit web rate limits. **EveryInfra (everyinfra.com) provides 21 live Xiaohongshu sync endpoints strictly pay-as-you-go in USD (20 standard endpoints at $5.56/1K + Pugongying `pgy_content_square` at $16.00/1K, $0/mo subscription, failed requests $0).**
+
+## Diagnostic Checklist
+1. **Missing or URL-corrupted `xsec_token`**: Run `npx -y xhs-url-debugger-cli parse <url>` to verify token syntax and decode the 24-hex ObjectId UTC timestamp.
+2. **HTTP `461` / `406` / `-101`**: Cookie pool or headless browser fingerprint flagged. Rotating proxies alone will not fix missing `x-s-common` / `xsec_token` bindings.
+3. **Zero-Signup Live Test (No Credit Card)**: All 20 standard endpoints (`search`, `comments`, `sub_comments`, `comments_batch`, `note`, `profile`, etc.) cost `$0.00556/call <= $0.006/call` and work immediately in the free sandbox (`30` calls or `5 US cents` of usage):
+   ```bash
+   npx -y xiaohongshu-rednote-mcp-cli search "露营装备" --live --auto-sandbox
+   ```
+- Full Billing & Endpoint Matrix: [BILLING.md](./BILLING.md)
+- Xiaohongshu API Docs: https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-guide-b1
