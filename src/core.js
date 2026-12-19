@@ -42,7 +42,7 @@ export function buildSearchPlan({ keyword, sort = "general", noteType = "all", p
     platform: "xiaohongshu",
     action: "search",
     sandbox_eligible: true,
-    sandbox_note: "$0.00556/call <= $0.006/call sandbox cap (up to ~8 live XHS calls within $0.05 zero-signup sandbox budget)",
+    sandbox_note: "$0.00556/call <= $0.006/call sandbox cap (up to ~8 live XHS calls within 5 US cents zero-signup sandbox budget)",
     request_payload: {
       platform: "xiaohongshu",
       action: "search",

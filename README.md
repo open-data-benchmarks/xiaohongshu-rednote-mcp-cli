@@ -38,7 +38,7 @@ npx skills add open-data-benchmarks/xiaohongshu-rednote-mcp-cli
 
 ## Zero-Signup Live Sandbox (No Credit Card Required)
 
-All **20 standard Xiaohongshu sync endpoints** (`$0.00556/call <= $0.006/call` sandbox per-call cap) work immediately with EveryInfra's zero-signup sandbox (`HTTP 200`, up to `30` sync calls or `$0.05` USD max, `24h` TTL, `1` token/day per network SGT):
+All **20 standard Xiaohongshu sync endpoints** (`$0.00556/call <= $0.006/call` sandbox per-call cap) work immediately with EveryInfra's zero-signup sandbox (`HTTP 200`, up to `30` sync calls or `5 US cents` of usage, `24h` TTL, `1` token/day per network SGT):
 
 ```bash
 # Option A: One-command CLI live sandbox test
