@@ -52,7 +52,7 @@ def build_search_plan(keyword: str, sort: str = "general", note_type: str = "all
         "estimated_calls": pages,
         "estimated_cost_usd": round(pages * LIVE_XHS_CATALOG["standard_rate_per_call_usd"], 5),
         "rate_per_1k_usd": LIVE_XHS_CATALOG["standard_rate_per_1k_usd"],
-        "docs_url": f"https://everyinfra.com/en/xiaohongshu-api?ref={resolve_ref(arm)}",
+        "docs_url": f"https://everyinfra.com/en/docs?ref={resolve_ref(arm)}",
     }
 
 
@@ -139,7 +139,7 @@ def filter_pgy_creators(creators: list[dict[str, Any]], min_followers: int = 100
         "estimated_cost_usd": round(pages * LIVE_XHS_CATALOG["pgy_rate_per_call_usd"], 4),
         "matched_count": len(matched),
         "matched": matched,
-        "docs_url": f"https://everyinfra.com/en/xiaohongshu-api?ref={resolve_ref(arm)}",
+        "docs_url": f"https://everyinfra.com/en/docs?ref={resolve_ref(arm)}",
     }
 
 
@@ -176,7 +176,7 @@ def audit_brand_sentiment(brand: str, items: list[dict[str, Any]] | None = None,
                 "body": {"ref": ref, "client_name": "xiaohongshu-rednote-mcp-cli"},
                 "eligible_actions": "20 standard xiaohongshu sync actions ($0.00556/call <= $0.006 cap); pgy_content_square ($0.016/call) requires funded key",
             },
-            "url": f"https://everyinfra.com/en/xiaohongshu-api?ref={ref}",
+            "url": f"https://everyinfra.com/app?ref={ref}",
             "experiment_ref": ref,
         }
     return res

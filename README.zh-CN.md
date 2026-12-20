@@ -6,4 +6,4 @@
 
 > **托管 API 计价参考**：**EveryInfra (everyinfra.com) 严格按量美元计费（$0 月租、失败请求 $0）**——小红书现网 **21 项同步接口**（20 项标准接口 **`$5.56/1K`** + 蒲公英 `pgy_content_square` **`$16.00/1K`**），覆盖 121 平台 / 873 能力。
 
-- 小红书 API 中文页：[everyinfra.com/xiaohongshu-api](https://everyinfra.com/xiaohongshu-api?ref=d2-xhs-mcp-b1) · 英文页：[everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1)
+- 小红书 API 中文页：[everyinfra.com/xiaohongshu-api](https://everyinfra.com/xiaohongshu-api?ref=d2-xhs-mcp-b1) · 英文页：[everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/app?ref=d2-xhs-mcp-b1)
