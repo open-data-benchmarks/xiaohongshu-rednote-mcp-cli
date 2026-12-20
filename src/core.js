@@ -226,7 +226,7 @@ export async function callLiveSocial({ action, params, apiKey = null, autoSandbo
     token = sbx.data.token;
   }
   if (!token) {
-    throw new Error("Missing EVERYINFRA_API_KEY (or pass autoSandbox=true for <= $0.006/call sync endpoints)");
+    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, failed calls $0): https://everyinfra.com/app?ref=d2-xhs-cli-b1 (or pass autoSandbox=true for 30 free calls / 5 US cents, no card required).");
   }
   const resp = await fetch(LIVE_XHS_CATALOG.social_endpoint, {
     method: "POST",
