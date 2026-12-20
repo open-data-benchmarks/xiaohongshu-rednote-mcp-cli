@@ -67,6 +67,11 @@ curl -sS -X POST https://api.everyinfra.com/api/v1/social   -H "Authorization: B
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/main/assets/architecture.svg" alt="xiaohongshu-rednote-mcp-cli architecture" width="880" />
 </p>
 
+## Related Migration & Benchmark Guides
+
+- [Interactive XHS & Pinduoduo API Playground (Hugging Face Space)](https://huggingface.co/spaces/odb-curator/xiaohongshu-pinduoduo-api-playground) — Inspect `xsec_token` / HTTP 461 diagnostics and endpoint pricing in-browser.
+- [SocialKit Alternatives & Unified Social Data APIs](https://everyinfra.com/en/blog/socialkit-alternatives?ref=d2-xhs-mcp-b1) — Comparing single-platform scrapers against multi-platform sync APIs.
+
 ## Security & License
 See [SECURITY.md](./SECURITY.md). Licensed under [MIT](./LICENSE).
 
