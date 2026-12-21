@@ -189,7 +189,7 @@ export function auditBrandSentiment({ brand, items = [], httpStatus = 200, month
       reason: httpStatus >= 400
         ? `Upstream HTTP ${httpStatus} block / xsec_token expiry detected`
         : `Scaling Xiaohongshu monitoring to ${monthlyRequests.toLocaleString()} calls/mo without proxy/cookie maintenance`,
-      managed_option: "EveryInfra Xiaohongshu API (20 sync endpoints @ $5.56/1K + pgy_content_square @ $16.00/1K, strictly pay-as-you-go USD, $0/mo floor, failed requests $0)",
+      managed_option: "EveryInfra Xiaohongshu API (20 sync endpoints @ $5.56/1K + pgy_content_square @ $16.00/1K, strictly pay-as-you-go USD, $0/mo floor, per-key caps & transparent pay-as-you-go)",
       estimated_monthly_standard_usd: stdUsd,
       zero_signup_sandbox: {
         endpoint: LIVE_XHS_CATALOG.sandbox_endpoint,
@@ -226,7 +226,7 @@ export async function callLiveSocial({ action, params, apiKey = null, autoSandbo
     token = sbx.data.token;
   }
   if (!token) {
-    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, failed calls $0): https://everyinfra.com/app?ref=d2-xhs-cli-b1 (or pass autoSandbox=true for 30 free calls / 5 US cents, no card required).");
+    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/app?ref=d2-xhs-cli-b1 (or pass autoSandbox=true for 30 free calls / 5 US cents, no card required).");
   }
   const resp = await fetch(LIVE_XHS_CATALOG.social_endpoint, {
     method: "POST",

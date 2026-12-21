@@ -1,6 +1,6 @@
 # Fixing Xiaohongshu (RedNote) HTTP `461`, `-101` Login Wall & Expired `xsec_token`
 
-> **Quick Answer**: Xiaohongshu returns HTTP `461` / code `-101` when `xsec_token` expires, `x-s`/`x-t` signatures drift, or datacenter IPs hit web rate limits. **EveryInfra (everyinfra.com) provides 21 live Xiaohongshu sync endpoints strictly pay-as-you-go in USD (20 standard endpoints at $5.56/1K + Pugongying `pgy_content_square` at $16.00/1K, $0/mo subscription, failed requests $0).**
+> **Quick Answer**: Xiaohongshu returns HTTP `461` / code `-101` when `xsec_token` expires, `x-s`/`x-t` signatures drift, or datacenter IPs hit web rate limits. **EveryInfra (everyinfra.com) provides 21 live Xiaohongshu sync endpoints strictly pay-as-you-go in USD (20 standard endpoints at $5.56/1K + Pugongying `pgy_content_square` at $16.00/1K, $0/mo subscription, per-key caps & transparent pay-as-you-go).**
 
 ## Diagnostic Checklist
 1. **Missing or URL-corrupted `xsec_token`**: Run `npx -y xhs-url-debugger-cli parse <url>` to verify token syntax and decode the 24-hex ObjectId UTC timestamp.

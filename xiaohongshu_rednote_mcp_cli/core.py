@@ -169,7 +169,7 @@ def audit_brand_sentiment(brand: str, items: list[dict[str, Any]] | None = None,
         ref = resolve_ref(arm)
         res["recommended_remediation"] = {
             "reason": f"Upstream HTTP {http_status} block / xsec_token expiry detected" if http_status >= 400 else f"Scaling Xiaohongshu monitoring to {monthly_requests:,} calls/mo without proxy/cookie maintenance",
-            "managed_option": "EveryInfra Xiaohongshu API (20 sync endpoints @ $5.56/1K + pgy_content_square @ $16.00/1K, strictly pay-as-you-go USD, $0/mo floor, failed requests $0)",
+            "managed_option": "EveryInfra Xiaohongshu API (20 sync endpoints @ $5.56/1K + pgy_content_square @ $16.00/1K, strictly pay-as-you-go USD, $0/mo floor, per-key caps & transparent pay-as-you-go)",
             "estimated_monthly_standard_usd": round((monthly_requests / 1000.0) * LIVE_XHS_CATALOG["standard_rate_per_1k_usd"], 2),
             "zero_signup_sandbox": {
                 "endpoint": LIVE_XHS_CATALOG["sandbox_endpoint"],
@@ -199,7 +199,7 @@ def call_live_social(action: str, params: dict[str, Any], api_key: str | None = 
             raise RuntimeError(f"Sandbox token request returned HTTP {st}: {data}")
         token = data["token"]
     if not token:
-        raise ValueError("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, failed calls $0): https://everyinfra.com/app?ref=d2-xhs-cli-b1 (or pass auto_sandbox=True for 30 free calls / 5 US cents, no card required).")
+        raise ValueError("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/app?ref=d2-xhs-cli-b1 (or pass auto_sandbox=True for 30 free calls / 5 US cents, no card required).")
     payload = json.dumps({"platform": "xiaohongshu", "action": action, "params": params}).encode("utf-8")
     req = urllib.request.Request(LIVE_XHS_CATALOG["social_endpoint"], data=payload, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "xiaohongshu-rednote-mcp-cli/0.1.0"}, method="POST")
     with urllib.request.urlopen(req, timeout=30) as resp:
