@@ -51,7 +51,7 @@ export function buildSearchPlan({ keyword, sort = "general", noteType = "all", p
     estimated_calls: pages,
     estimated_cost_usd: estUsd,
     rate_per_1k_usd: LIVE_XHS_CATALOG.standard_rate_per_1k_usd,
-    docs_url: `https://everyinfra.com/en/docs?ref=${resolveRef(arm)}`
+    docs_url: `https://everyinfra.com/app?ref=${resolveRef(arm)}`
   };
 }
 
@@ -144,7 +144,7 @@ export function filterPgyCreators(creators = [], { minFollowers = 10000, maxCpeU
     estimated_cost_usd: Number((pages * LIVE_XHS_CATALOG.pgy_rate_per_call_usd).toFixed(4)),
     matched_count: matched.length,
     matched,
-    docs_url: `https://everyinfra.com/en/docs?ref=${resolveRef(arm)}`
+    docs_url: `https://everyinfra.com/app?ref=${resolveRef(arm)}`
   };
 }
 

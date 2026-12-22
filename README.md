@@ -59,7 +59,7 @@ curl -sS -X POST https://api.everyinfra.com/api/v1/social   -H "Authorization: B
 
 - **20 Standard Sync Endpoints (`$5.56 / 1K`)**: `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments`, `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `product_detail`, `reviews`.
 - **1 Pugongying Creator Endpoint (`$16.00 / 1K`)**: `pgy_content_square`.
-- Full Docs & Live Pricing: [everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/en/docs?ref=d2-xhs-mcp-b1) · Live Stats JSON: [`/api/v1/stats.json`](https://api.everyinfra.com/api/v1/stats.json)
+- Full Docs & Live Pricing: [everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/app?ref=d2-xhs-mcp-b1) · Live Stats JSON: [`/api/v1/stats.json`](https://api.everyinfra.com/api/v1/stats.json)
 
 ## Architecture
 

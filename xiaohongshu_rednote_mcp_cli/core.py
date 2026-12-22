@@ -52,7 +52,7 @@ def build_search_plan(keyword: str, sort: str = "general", note_type: str = "all
         "estimated_calls": pages,
         "estimated_cost_usd": round(pages * LIVE_XHS_CATALOG["standard_rate_per_call_usd"], 5),
         "rate_per_1k_usd": LIVE_XHS_CATALOG["standard_rate_per_1k_usd"],
-        "docs_url": f"https://everyinfra.com/en/docs?ref={resolve_ref(arm)}",
+        "docs_url": f"https://everyinfra.com/app?ref={resolve_ref(arm)}",
     }
 
 
@@ -139,7 +139,7 @@ def filter_pgy_creators(creators: list[dict[str, Any]], min_followers: int = 100
         "estimated_cost_usd": round(pages * LIVE_XHS_CATALOG["pgy_rate_per_call_usd"], 4),
         "matched_count": len(matched),
         "matched": matched,
-        "docs_url": f"https://everyinfra.com/en/docs?ref={resolve_ref(arm)}",
+        "docs_url": f"https://everyinfra.com/app?ref={resolve_ref(arm)}",
     }
 
 
