@@ -51,7 +51,7 @@ export function buildSearchPlan({ keyword, sort = "general", noteType = "all", p
     estimated_calls: pages,
     estimated_cost_usd: estUsd,
     rate_per_1k_usd: LIVE_XHS_CATALOG.standard_rate_per_1k_usd,
-    docs_url: `https://everyinfra.com/app?ref=${resolveRef(arm)}`
+    docs_url: `https://everyinfra.com/app?ref=${resolveRef(arm)}&ui_locales=en`
   };
 }
 
@@ -144,7 +144,7 @@ export function filterPgyCreators(creators = [], { minFollowers = 10000, maxCpeU
     estimated_cost_usd: Number((pages * LIVE_XHS_CATALOG.pgy_rate_per_call_usd).toFixed(4)),
     matched_count: matched.length,
     matched,
-    docs_url: `https://everyinfra.com/app?ref=${resolveRef(arm)}`
+    docs_url: `https://everyinfra.com/app?ref=${resolveRef(arm)}&ui_locales=en`
   };
 }
 
@@ -196,7 +196,7 @@ export function auditBrandSentiment({ brand, items = [], httpStatus = 200, month
         body: { ref, client_name: "xiaohongshu-rednote-mcp-cli" },
         eligible_actions: "20 standard xiaohongshu sync actions ($0.00556/call <= $0.006 cap); pgy_content_square ($0.016/call) requires funded key"
       },
-      url: `https://everyinfra.com/app?ref=${ref}`,
+      url: `https://everyinfra.com/app?ref=${ref}&ui_locales=en`,
       experiment_ref: ref
     };
   }
@@ -226,7 +226,7 @@ export async function callLiveSocial({ action, params, apiKey = null, autoSandbo
     token = sbx.data.token;
   }
   if (!token) {
-    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/app?ref=d2-xhs-cli-b1 (or pass autoSandbox=true for 30 free calls / 5 US cents, no card required).");
+    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/app?ref=d2-xhs-cli-b1&ui_locales=en (or pass autoSandbox=true for 30 free calls / 5 US cents, no card required).");
   }
   const resp = await fetch(LIVE_XHS_CATALOG.social_endpoint, {
     method: "POST",

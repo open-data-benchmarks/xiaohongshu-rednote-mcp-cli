@@ -2,12 +2,12 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![CI](https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/actions/workflows/ci.yml)
-[![Zero Subscription](https://img.shields.io/badge/pricing-USD%20pay--as--you--go%20%7C%20%240%2Fmo-3FB950.svg)](https://everyinfra.com/app?ref=d2-xhs-mcp-b1)
+[![Zero Subscription](https://img.shields.io/badge/pricing-USD%20pay--as--you--go%20%7C%20%240%2Fmo-3FB950.svg)](https://everyinfra.com/app?ref=d2-xhs-mcp-b1&ui_locales=en)
 
 **English** · [中文](./README.zh-CN.md) · [日本語](./README.ja.md) · [Русский](./README.ru.md) · [Español](./README.es.md) · [Agent Skill (`SKILL.md`)](./SKILL.md) · [HTTP 461 Guide](./HTTP_461_GUIDE.md) · [USD Billing](./BILLING.md)
 
 <!-- direct-app-cta -->
-> **Get an API key in 1 click (`$0/mo`, per-key caps & transparent pay-as-you-go)**: **[Open Dashboard (`/app`)](https://everyinfra.com/app?ref=d2-xhs-app-b1)** · Or test immediately with **30 free calls / 5 US cents** zero-signup sandbox (`POST /api/v1/sandbox/token`, no card required).
+> **Get an API key in 1 click (`$0/mo`, per-key caps & transparent pay-as-you-go)**: **[Open Dashboard (`/app`)](https://everyinfra.com/app?ref=d2-xhs-app-b1&ui_locales=en)** · Or test immediately with **30 free calls / 5 US cents** zero-signup sandbox (`POST /api/v1/sandbox/token`, no card required).
 
 **Zero-dependency CLI & MCP server** for **Xiaohongshu (RedNote / 小红书)** note search planning, comment + sub-comment batch flattening, **Pugongying (`pgy_content_square`)** creator CPE filtering, and brand sentiment auditing — works **100% offline deterministically**, with optional **zero-signup live sandbox** (`POST /api/v1/sandbox/token`).
 
@@ -59,7 +59,7 @@ curl -sS -X POST https://api.everyinfra.com/api/v1/social   -H "Authorization: B
 
 - **20 Standard Sync Endpoints (`$5.56 / 1K`)**: `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments`, `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `product_detail`, `reviews`.
 - **1 Pugongying Creator Endpoint (`$16.00 / 1K`)**: `pgy_content_square`.
-- Full Docs & Live Pricing: [everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/app?ref=d2-xhs-mcp-b1) · Live Stats JSON: [`/api/v1/stats.json`](https://api.everyinfra.com/api/v1/stats.json)
+- Full Docs & Live Pricing: [everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/app?ref=d2-xhs-mcp-b1&ui_locales=en) · Live Stats JSON: [`/api/v1/stats.json`](https://api.everyinfra.com/api/v1/stats.json)
 
 ## Architecture
 
