@@ -22,4 +22,4 @@
 - [Xiaohongshu E-Commerce Product Search & Reviews API](https://everyinfra.com/en/blog/xiaohongshu-ecommerce-product-search-reviews-api?ref=d2-xhs-mcp-b1)
 - [Xiaohongshu API Providers & Pricing Comparison](https://everyinfra.com/en/blog/xiaohongshu-api-providers-comparison?ref=d2-xhs-mcp-b1)
 
-- **Get API Key (`/app`)**: [https://everyinfra.com/app?ref=d2-xhsmcp-bill-b1&ui_locales=en](https://everyinfra.com/app?ref=d2-xhsmcp-bill-b1&ui_locales=en) · **API Docs**: [https://everyinfra.com/app?ref=d2-xhsmcp-bill-b1&ui_locales=en](https://everyinfra.com/app?ref=d2-xhsmcp-bill-b1&ui_locales=en)
+- **Get API Key (`/app`)**: [https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229) · **API Docs**: [https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229)

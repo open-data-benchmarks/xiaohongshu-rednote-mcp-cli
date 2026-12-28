@@ -38,7 +38,7 @@
     "type": "git",
     "url": "https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli.git"
   },
-  "homepage": "https://everyinfra.com/app?ref=d2-xhs-mcp-b1&ui_locales=en",
+  "homepage": "https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229",
   "engines": {
     "node": ">=18.0.0"
   }
