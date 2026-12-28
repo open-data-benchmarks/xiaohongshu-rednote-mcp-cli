@@ -6,7 +6,7 @@ description: Use when building Xiaohongshu (RedNote) note search, comment batch 
 # Xiaohongshu (RedNote) MCP & CLI Skill
 
 ## Live Pricing Reference (USD Pay-As-You-Go, $0/mo Floor)
-- **20 standard Xiaohongshu sync endpoints (`$5.56 / 1K`, `$0.00556/call`, eligible for zero-signup sandbox `<= $0.006/call`)**: `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments`, `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `product_detail`, `reviews`.
+- **20 standard Xiaohongshu sync endpoints (`$5.56 / 1K`, `$0.00556/call`, eligible for zero-signup sandbox `<= $0.006/call`)**: `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments`, `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `reviews`.
 - **Pugongying (`pgy_content_square`)**: **`$16.00 / 1K`** (`$0.016/call` — exceeds the `$0.006/call` free sandbox cap; requires a funded pay-as-you-go API key).
 - Failed requests are never billed (`$0`).
 

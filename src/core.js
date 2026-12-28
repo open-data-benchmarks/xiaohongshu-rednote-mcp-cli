@@ -42,7 +42,7 @@ export function buildSearchPlan({ keyword, sort = "general", noteType = "all", p
     platform: "xiaohongshu",
     action: "search",
     sandbox_eligible: true,
-    sandbox_note: "$0.00556/call <= $0.006/call sandbox cap (up to ~8 live XHS calls within 5 US cents zero-signup sandbox budget)",
+    sandbox_note: "$0.00556/call <= $0.006/call sandbox cap (pay-as-you-go USD, no-signup key from $10 at /en/prepaid)",
     request_payload: {
       platform: "xiaohongshu",
       action: "search",
@@ -226,7 +226,7 @@ export async function callLiveSocial({ action, params, apiKey = null, autoSandbo
     token = sbx.data.token;
   }
   if (!token) {
-    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229 (or pass autoSandbox=true for 30 free calls / 5 US cents, no card required).");
+    throw new Error("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229 (or pass autoSandbox=true for 30 free calls / $10 non-expiring prepaid key, no card required).");
   }
   const resp = await fetch(LIVE_XHS_CATALOG.social_endpoint, {
     method: "POST",

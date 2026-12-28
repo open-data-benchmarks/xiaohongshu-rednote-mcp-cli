@@ -5,7 +5,7 @@
 ## Diagnostic Checklist
 1. **Missing or URL-corrupted `xsec_token`**: Run `npx -y xhs-url-debugger-cli parse <url>` to verify token syntax and decode the 24-hex ObjectId UTC timestamp.
 2. **HTTP `461` / `406` / `-101`**: Cookie pool or headless browser fingerprint flagged. Rotating proxies alone will not fix missing `x-s-common` / `xsec_token` bindings.
-3. **Zero-Signup Live Test (No Credit Card)**: All 20 standard endpoints (`search`, `comments`, `sub_comments`, `comments_batch`, `note`, `profile`, etc.) cost `$0.00556/call <= $0.006/call` and work immediately in the free sandbox (`30` calls or `5 US cents` of usage):
+3. **Zero-Signup Live Test (No Credit Card)**: All 20 standard endpoints (`search`, `comments`, `sub_comments`, `comments_batch`, `note`, `profile`, etc.) cost `$0.00556/call <= $0.006/call` and work immediately in the free sandbox (`30` calls or `$10 non-expiring prepaid key` of usage):
    ```bash
    npx -y xiaohongshu-rednote-mcp-cli search "露营装备" --live --auto-sandbox
    ```

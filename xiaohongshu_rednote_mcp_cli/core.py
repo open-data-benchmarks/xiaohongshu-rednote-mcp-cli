@@ -43,7 +43,7 @@ def build_search_plan(keyword: str, sort: str = "general", note_type: str = "all
         "platform": "xiaohongshu",
         "action": "search",
         "sandbox_eligible": True,
-        "sandbox_note": "$0.00556/call <= $0.006/call sandbox cap (up to ~8 live XHS calls within 5 US cents zero-signup sandbox budget)",
+        "sandbox_note": "$0.00556/call <= $0.006/call sandbox cap (pay-as-you-go USD, no-signup key from $10 at /en/prepaid)",
         "request_payload": {
             "platform": "xiaohongshu",
             "action": "search",
@@ -199,7 +199,7 @@ def call_live_social(action: str, params: dict[str, Any], api_key: str | None = 
             raise RuntimeError(f"Sandbox token request returned HTTP {st}: {data}")
         token = data["token"]
     if not token:
-        raise ValueError("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229 (or pass auto_sandbox=True for 30 free calls / 5 US cents, no card required).")
+        raise ValueError("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229 (or pass auto_sandbox=True for 30 free calls / $10 non-expiring prepaid key, no card required).")
     payload = json.dumps({"platform": "xiaohongshu", "action": action, "params": params}).encode("utf-8")
     req = urllib.request.Request(LIVE_XHS_CATALOG["social_endpoint"], data=payload, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "xiaohongshu-rednote-mcp-cli/0.1.0"}, method="POST")
     with urllib.request.urlopen(req, timeout=30) as resp:
