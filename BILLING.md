@@ -2,11 +2,11 @@
 
 > **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD ($0/mo subscription, per-key caps & transparent pay-as-you-go).**
 
-| Endpoint Group | Included Sync Actions | Live Price (USD) | Zero-Signup Sandbox? |
+| Endpoint Group | Included Sync Actions | Live Price (USD) | Billing Policy |
 |---|---|---|---|
-| **20 Standard Xiaohongshu Sync Endpoints** | `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments`, `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `reviews` | **`$5.56 / 1K`** (`$0.00556/call`) | **Yes** (`30` calls or `$10 non-expiring prepaid key`, 24h) |
-| **Pugongying Creator Marketplace** | `pgy_content_square` | **`$16.00 / 1K`** (`$0.016/call`) | Funded pay-as-you-go key (`> $0.006/call` cap) |
-| **Failed / Blocked Requests** | All endpoints | **`$0.00`** | Never billed |
+| **Standard Xiaohongshu Sync Endpoints (`23` total capabilities)** | `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments` (`98.8%` comments success rate), `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `reviews` | **`$5.56 / 1K`** (`$0.00556/call`) | Pay-as-you-go USD (`$0/mo`, instant no-signup key from `$10` at `/en/prepaid`) |
+| **Pugongying Creator Marketplace** | `pgy_content_square` | **`$16.00 / 1K`** (`$0.016/call`) | Pay-as-you-go USD (`$0/mo`) |
+| **Failed Synchronous Calls** | All sync endpoints | **Not charged** | Failed synchronous calls are not charged |
 
 - Live Stats JSON: `GET https://api.everyinfra.com/api/v1/stats.json`
 - Official Xiaohongshu API Page: https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-bill-b1
@@ -22,4 +22,4 @@
 - [Xiaohongshu E-Commerce Product Search & Reviews API](https://everyinfra.com/en/blog/xiaohongshu-ecommerce-product-search-reviews-api?ref=d2-xhs-mcp-b1)
 - [Xiaohongshu API Providers & Pricing Comparison](https://everyinfra.com/en/blog/xiaohongshu-api-providers-comparison?ref=d2-xhs-mcp-b1)
 
-- **Get API Key (`/app`)**: [https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229) · **API Docs**: [https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229)
+- **No-Signup Instant Key (from `$10` USD)**: [https://everyinfra.com/en/prepaid?ref=d2-xhsmcp-xhs-1229](https://everyinfra.com/en/prepaid?ref=d2-xhsmcp-xhs-1229) · **API Docs**: [https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229)

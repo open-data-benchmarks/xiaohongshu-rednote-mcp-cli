@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.open-data-benchmarks/xiaohongshu-rednote-mcp-cli",
+  "description": "Zero-dep Xiaohongshu (RedNote) CLI & MCP for note search, comment flattening, and sentiment audit.",
+  "repository": {
+    "url": "https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "xiaohongshu-rednote-mcp-cli",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
