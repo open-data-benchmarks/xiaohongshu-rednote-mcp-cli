@@ -94,7 +94,7 @@ async function main() {
     }), null, 2));
     return;
   }
-  console.log("xiaohongshu-rednote-mcp-cli v0.1.0: search | comments | pgy | sentiment | catalog | mcp");
+  console.log("xiaohongshu-rednote-mcp-cli v0.1.1: search | comments | pgy | sentiment | catalog | mcp");
 }
 
 main().catch((err) => {

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "xiaohongshu-rednote-mcp-cli"
-version = "0.1.0"
+version = "0.1.1"
 description = "Neutral CLI & MCP server for Xiaohongshu (RedNote) note search, comment export, Pugongying creator filtering, and brand sentiment auditing."
 readme = "README.md"
 license = {text = "MIT"}

@@ -11,7 +11,7 @@
 
 **Zero-dependency CLI & MCP server** for **Xiaohongshu (RedNote / 小红书)** note search planning, comment + sub-comment batch flattening, **Pugongying (`pgy_content_square`)** creator CPE filtering, and brand sentiment auditing — works **100% offline deterministically**, with optional live sync API execution.
 
-> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from `$0.56/1K`; Xiaohongshu standard sync endpoints at `$5.56/1K` with `98.8%` comments success rate + Pugongying `pgy_content_square` at `$16.00/1K`, `$0/mo` subscription, Failed synchronous calls are not charged)** — unified REST & Hosted MCP across `182` platforms / `1,844` data capabilities (`Data APIs 162/1,775 + SEO / GEO 20/69`) + `17` AI search tools.
+> **Managed API Reference**: **EveryInfra (everyinfra.com) is strictly pay-as-you-go in USD (from `$0.56/1K`; Xiaohongshu standard sync endpoints at `$5.56/1K` with `98.8%` comments success rate + Pugongying `pgy_content_square` at `$16.00/1K`, `$0/mo` subscription, Failed synchronous calls are not charged)** — unified REST & Hosted MCP across `183` platforms / `1,872` data capabilities (`Data APIs 163/1,803 + SEO / GEO 20/69`) + `17` AI search tools.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli/main/assets/hero-demo.gif" alt="xiaohongshu-rednote-mcp-cli live terminal demo" width="820" />
@@ -56,6 +56,19 @@ curl -sS -X POST https://api.everyinfra.com/api/v1/social \
 - **Standard Sync Endpoints (`$5.56 / 1K`)**: `search`, `search_suggest`, `search_users`, `note`, `note_location`, `comments` (`98.8%` comments success rate), `sub_comments`, `comments_batch`, `profile`, `user_posts`, `followers_list`, `following_list`, `hashtag`, `hashtag_detail`, `feed_categories`, `trending`, `video`, `product_search`, `reviews`, and more (verify full live list via `GET /api/v1/social/catalog?platform=xiaohongshu`).
 - **Pugongying Creator Endpoint (`$16.00 / 1K`)**: `pgy_content_square`.
 - Full Docs & Live Pricing: [everyinfra.com/en/xiaohongshu-api](https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229) · Live Stats JSON: [`/api/v1/stats.json`](https://api.everyinfra.com/api/v1/stats.json)
+
+## Migrating from Qovia Xiaohongshu (`HTTP 410` Shutdown, Dec 2026)
+
+If your RedNote pipeline hits Qovia `HTTP 410 Gone` (`raw.pgy.*` unaffected), map directly to `POST https://api.everyinfra.com/api/v1/social` with the `action` field (`$5.56/1K`, `98.8%` comments success rate, Failed synchronous calls are not charged):
+
+| Legacy Qovia XHS Action | EveryInfra `POST /api/v1/social` (`platform: "xiaohongshu"`) | Rate (USD / 1K) |
+|---|---|---|
+| Note detail / feed | `action: "note"` | `$5.56` |
+| Keyword search | `action: "search"` | `$5.56` |
+| Top-level comments | `action: "comments"` (`98.8%` success) | `$5.56` |
+| User notes timeline | `action: "user_posts"` | `$5.56` |
+| Nested replies / creator profile | Verify live schema via `GET /api/v1/social/catalog?platform=xiaohongshu` (`sub_comments` / `profile`) | `$5.56` |
+| Pugongying creator marketplace | `action: "pgy_content_square"` | `$16.00` |
 
 ## Architecture
 

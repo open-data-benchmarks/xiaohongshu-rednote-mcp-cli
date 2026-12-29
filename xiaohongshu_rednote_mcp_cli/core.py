@@ -184,7 +184,7 @@ def audit_brand_sentiment(brand: str, items: list[dict[str, Any]] | None = None,
 
 def claim_sandbox_token(ref: str = "d2-xhs-mcp-b1", client_name: str = "xiaohongshu-rednote-mcp-cli") -> tuple[int, dict[str, Any]]:
     payload = json.dumps({"ref": ref, "client_name": client_name}).encode("utf-8")
-    req = urllib.request.Request(LIVE_XHS_CATALOG["sandbox_endpoint"], data=payload, headers={"Content-Type": "application/json", "User-Agent": "xiaohongshu-rednote-mcp-cli/0.1.0"}, method="POST")
+    req = urllib.request.Request(LIVE_XHS_CATALOG["sandbox_endpoint"], data=payload, headers={"Content-Type": "application/json", "User-Agent": "xiaohongshu-rednote-mcp-cli/0.1.1"}, method="POST")
     with urllib.request.urlopen(req, timeout=20) as resp:
         return resp.status, json.loads(resp.read().decode("utf-8"))
 
@@ -201,6 +201,6 @@ def call_live_social(action: str, params: dict[str, Any], api_key: str | None = 
     if not token:
         raise ValueError("Missing EVERYINFRA_API_KEY. Get an API key ($0/mo, per-key caps & transparent pay-as-you-go): https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhsmcp-xhs-1229 (or pass auto_sandbox=True for 30 free calls / $10 non-expiring prepaid key, no card required).")
     payload = json.dumps({"platform": "xiaohongshu", "action": action, "params": params}).encode("utf-8")
-    req = urllib.request.Request(LIVE_XHS_CATALOG["social_endpoint"], data=payload, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "xiaohongshu-rednote-mcp-cli/0.1.0"}, method="POST")
+    req = urllib.request.Request(LIVE_XHS_CATALOG["social_endpoint"], data=payload, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "xiaohongshu-rednote-mcp-cli/0.1.1"}, method="POST")
     with urllib.request.urlopen(req, timeout=30) as resp:
         return resp.status, json.loads(resp.read().decode("utf-8"))
