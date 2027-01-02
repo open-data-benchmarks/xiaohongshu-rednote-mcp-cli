@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xiaohongshu-rednote-mcp-cli"
+version = "0.1.1"
+description = "Neutral CLI & MCP server for Xiaohongshu (RedNote) note search, comment export, Pugongying creator filtering, and brand sentiment auditing."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Open Data Benchmarks Contributors"}]
+keywords = ["xiaohongshu", "rednote", "xhs", "mcp", "comments", "pugongying", "sentiment"]
+
+[project.scripts]
+xiaohongshu-rednote-mcp-cli = "xiaohongshu_rednote_mcp_cli.cli:main"
+xhs-mcp = "xiaohongshu_rednote_mcp_cli.cli:main"
+
+[project.urls]
+Homepage = "https://everyinfra.com/en/xiaohongshu-api?ref=d2-xhs-mcp-b1"
+Repository = "https://github.com/open-data-benchmarks/xiaohongshu-rednote-mcp-cli"
+
+[tool.setuptools.packages.find]
+include = ["xiaohongshu_rednote_mcp_cli*"]

@@ -1,0 +1,16 @@
+{
+  "name": "xiaohongshu-rednote-mcp-cli",
+  "version": "0.1.1",
+  "description": "Neutral CLI & MCP server for Xiaohongshu (RedNote) note search, comment batch export, Pugongying creator filtering, and brand sentiment auditing.",
+  "mcpServers": {
+    "xiaohongshu-rednote-mcp-cli": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/bin/cli.js",
+        "mcp"
+      ],
+      "cwd": "${extensionPath}"
+    }
+  },
+  "contextFileName": "SKILL.md"
+}
