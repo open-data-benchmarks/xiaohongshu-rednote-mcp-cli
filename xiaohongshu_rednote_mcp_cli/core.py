@@ -34,10 +34,17 @@ def resolve_ref(arm: str = "mcp") -> str:
     return REF_ARMS.get(arm, REF_ARMS["mcp"])
 
 
-def build_search_plan(keyword: str, sort: str = "general", note_type: str = "all", page: int = 1, max_pages: int = 1, arm: str = "mcp") -> dict[str, Any]:
+def build_search_plan(keyword: str, sort: str = "relevance", note_type: str = "all", page: int = 1, max_pages: int = 1, arm: str = "mcp", page_token: str | None = None) -> dict[str, Any]:
     if not keyword or not str(keyword).strip():
         raise ValueError("keyword is required")
     pages = max(1, min(50, int(max_pages)))
+    norm_sort = "relevance" if sort == "general" else sort
+    if norm_sort not in ("relevance", "newest", "most_liked", "most_collected", "most_commented"):
+        norm_sort = "relevance"
+    content_type = note_type if note_type in ("all", "image", "video") else "all"
+    req_params: dict[str, Any] = {"keyword": str(keyword).strip(), "sort": norm_sort, "content_type": content_type}
+    if page_token:
+        req_params["page_token"] = str(page_token)
     return {
         "tool": "xhs_search_notes",
         "platform": "xiaohongshu",
@@ -47,7 +54,7 @@ def build_search_plan(keyword: str, sort: str = "general", note_type: str = "all
         "request_payload": {
             "platform": "xiaohongshu",
             "action": "search",
-            "params": {"keyword": str(keyword).strip(), "sort": sort, "note_type": note_type, "page": int(page)},
+            "params": req_params,
         },
         "estimated_calls": pages,
         "estimated_cost_usd": round(pages * LIVE_XHS_CATALOG["standard_rate_per_call_usd"], 5),

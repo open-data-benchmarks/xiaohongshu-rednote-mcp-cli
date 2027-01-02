@@ -48,7 +48,7 @@ export EVERYINFRA_API_KEY="ei_live_..."
 curl -sS -X POST https://api.everyinfra.com/api/v1/social \
   -H "Authorization: Bearer $EVERYINFRA_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"platform":"xiaohongshu","action":"search","params":{"keyword":"camping gear","page":1}}'
+  -d '{"platform":"xiaohongshu","action":"search","params":{"keyword":"camping gear"}}'
 ```
 
 ## Live Xiaohongshu Sync Endpoints (`23` Capabilities)

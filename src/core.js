@@ -31,12 +31,17 @@ export function resolveRef(arm = "mcp") {
   return REF_ARMS[arm] || REF_ARMS.mcp;
 }
 
-export function buildSearchPlan({ keyword, sort = "general", noteType = "all", page = 1, maxPages = 1, arm = "mcp" }) {
+export function buildSearchPlan({ keyword, sort = "relevance", noteType = "all", page = 1, maxPages = 1, arm = "mcp", pageToken = null }) {
   if (!keyword || !String(keyword).trim()) {
     throw new Error("keyword is required");
   }
   const pages = Math.max(1, Math.min(50, Number(maxPages) || 1));
   const estUsd = Number((pages * LIVE_XHS_CATALOG.standard_rate_per_call_usd).toFixed(5));
+  const validSorts = new Set(["relevance", "newest", "most_liked", "most_collected", "most_commented"]);
+  const normSort = validSorts.has(sort) ? sort : "relevance";
+  const contentType = ["all", "image", "video"].includes(noteType) ? noteType : "all";
+  const reqParams = { keyword: String(keyword).trim(), sort: normSort, content_type: contentType };
+  if (pageToken) reqParams.page_token = String(pageToken);
   return {
     tool: "xhs_search_notes",
     platform: "xiaohongshu",
@@ -46,7 +51,7 @@ export function buildSearchPlan({ keyword, sort = "general", noteType = "all", p
     request_payload: {
       platform: "xiaohongshu",
       action: "search",
-      params: { keyword: String(keyword).trim(), sort, note_type: noteType, page: Number(page) || 1 }
+      params: reqParams
     },
     estimated_calls: pages,
     estimated_cost_usd: estUsd,
